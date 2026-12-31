@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Πληροφορίες | Ιστορία της Ιατρικής (Διαγωνισμός ΕΚΠΑ)</title>
+  <meta name="description" content="Πληροφορίες για τη δημιουργία και τη φιλοσοφία της ιστοσελίδας της μαθητικής μας ομάδας για τον διαγωνισμό του ΕΚΠΑ.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Μετάβαση στο περιεχόμενο</a>
+
+  <!-- =========================================================
+       ΣΤΑΘΕΡΟ ΜΕΝΟΥ ΠΛΟΗΓΗΣΗΣ (STICKY NAVBAR)
+       ========================================================= -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html#home" class="brand" aria-label="Αρχική σελίδα: Ιστορία της Ιατρικής">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3V21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M8.5 7.5C8.5 5.8 10 5 12 5C14 5 15.5 6 15.5 7.5C15.5 9.2 13.8 10 12 10.6C10.2 11.2 8.5 12.1 8.5 13.8C8.5 15.5 10.1 16.5 12 16.5C13.9 16.5 15.2 15.6 15.5 14.3" stroke="#C86D51" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="12" cy="3" r="1.4" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">Ιστορία της Ιατρικής</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Κύρια πλοήγηση">
+        <ul class="nav-list">
+          <li><a href="index.html#home" class="nav-link">Αρχική</a></li>
+          <li><a href="index.html#game" class="nav-link">Το Παιχνίδι</a></li>
+          <li><a href="index.html#videos" class="nav-link">Βίντεο</a></li>
+          <li><a href="index.html#interviews" class="nav-link">Συνεντεύξεις</a></li>
+          <li><a href="index.html#articles" class="nav-link">Άρθρα</a></li>
+          <li><a href="info.html" class="nav-link is-active" aria-current="page">Πληροφορίες</a></li>
+          <li><a href="team.html" class="nav-link">Η Ομάδα μας</a></li>
+        </ul>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Άνοιγμα μενού πλοήγησης"
+      >
+        <span class="menu-toggle-bar"></span>
+        <span class="menu-toggle-bar"></span>
+        <span class="menu-toggle-bar"></span>
+      </button>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <nav aria-label="Πλοήγηση κινητού">
+        <ul class="mobile-nav-list">
+          <li><a href="index.html#home" class="mobile-nav-link">Αρχική</a></li>
+          <li><a href="index.html#game" class="mobile-nav-link">Το Παιχνίδι</a></li>
+          <li><a href="index.html#videos" class="mobile-nav-link">Βίντεο</a></li>
+          <li><a href="index.html#interviews" class="mobile-nav-link">Συνεντεύξεις</a></li>
+          <li><a href="index.html#articles" class="mobile-nav-link">Άρθρα</a></li>
+          <li><a href="info.html" class="mobile-nav-link is-active" aria-current="page">Πληροφορίες</a></li>
+          <li><a href="team.html" class="mobile-nav-link">Η Ομάδα μας</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =========================================================
+         ΚΕΦΑΛΙΔΑ ΣΕΛΙΔΑΣ ΠΛΗΡΟΦΟΡΙΩΝ
+         ========================================================= -->
+    <section class="hero hero-compact" aria-labelledby="info-page-title">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1 id="info-page-title" class="hero-title">Πληροφορίες</h1>
+          <p class="hero-description">
+            Λίγα λόγια για τη φιλοσοφία, τον τρόπο κατασκευής και τον σκοπό της ψηφιακής μας παρουσίας στον διαγωνισμό του ΕΚΠΑ.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ΚΥΡΙΟ ΚΕΙΜΕΝΟ ΠΛΗΡΟΦΟΡΙΩΝ
+         ========================================================= -->
+    <section class="section section-tinted" aria-labelledby="about-site-heading">
+      <div class="container">
+        <article class="info-statement reveal">
+          <h2 id="about-site-heading" class="section-title">Πώς δημιουργήσαμε αυτή τη σελίδα</h2>
+          <p class="info-statement-text">
+            Δημιουργήσαμε αυτή τη σελίδα με σκοπό τη συμπερίληψη όλων των ιδεών μας σε έναν χώρο εύκολα προσβάσιμο. Στόχος μας πάντα ήταν η αποφυγή του κοινότοπου, για αυτό και για τη δημιουργία της αποφύγαμε εργαλεία του στυλ drag and drop που περιλαμβάνουν έτοιμα προσχέδια. Επιχειρήσαμε να προγραμματίσουμε εμείς τη σελίδα. Στην προσπάθειά μας αυτή επιστρατεύσαμε το πρόγραμμα τεχνητής νοημοσύνης Gemini για τη δημιουργία του βασικού λειτουργικού κορμού της σελίδας.
+          </p>
+        </article>
+
+        <!-- ΕΔΩ ΜΠΟΡΕΙΤΕ ΝΑ ΠΡΟΣΘΕΣΕΤΕ ΕΠΙΠΛΕΟΝ ΠΛΗΡΟΦΟΡΙΕΣ ΑΝ ΧΡΕΙΑΣΤΕΙ -->
+        <div class="info-grid reveal">
+          <div class="info-block">
+            <h3 class="info-block-title">Διαγωνισμός</h3>
+            <p class="info-block-text">
+              Μαθητική συμμετοχή στον διαγωνισμό του Εθνικού και Καποδιστριακού Πανεπιστημίου Αθηνών (ΕΚΠΑ) με θέμα «Ιστορία της Ιατρικής».
+            </p>
+          </div>
+          <div class="info-block">
+            <h3 class="info-block-title">Τεχνολογίες</h3>
+            <p class="info-block-text">
+              Καθαρός κώδικας σε HTML, CSS και JavaScript, σε συνδυασμό με το διαδραστικό μας παιχνίδι «Το Φιδάκι της Ιστορίας της Ιατρικής».
+            </p>
+          </div>
+          <div class="info-block">
+            <h3 class="info-block-title">Σχολείο</h3>
+            <p class="info-block-text">
+              Homo Educandus Αγωγή, Τάξη Α' Λυκείου, από τα πέντε μέλη της μαθητικής μας ομάδας.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ΠΗΓΕΣ & ΒΙΒΛΙΟΓΡΑΦΙΑ (ΟΛΕΣ ΟΙ ΠΗΓΕΣ ΤΟΥ ΠΑΙΧΝΙΔΙΟΥ)
+         ========================================================= -->
+    <section class="section" id="sources" aria-labelledby="sources-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="sources-heading" class="section-title">Πηγές &amp; Βιβλιογραφία</h2>
+          <p class="section-intro">
+            Συγκεντρωτικός κατάλογος και των 92 πηγών στις οποίες στηρίχθηκε το ιστορικό περιεχόμενο, τα δεδομένα του Βαρόμετρου Επιβίωσης και οι 35 αυθεντικές πρωτογενείς μαρτυρίες του παιχνιδιού «Το Φιδάκι της Ιατρικής (Αρχαιότητα – 2026)».
+          </p>
+        </div>
+
+        <ol class="sources-list reveal">
+          <li><div class="source-item-content"><a href="https://ourworldindata.org/life-expectancy" target="_blank" rel="noopener noreferrer">Our World in Data — Life Expectancy</a><p class="source-desc">Δεδομένα για την εξέλιξη του προσδόκιμου ζωής που χρησιμοποιήθηκαν στο Βαρόμετρο Επιβίωσης.</p></div></li>
+          <li><div class="source-item-content"><a href="https://ourworldindata.org/child-and-infant-mortality" target="_blank" rel="noopener noreferrer">Our World in Data — Child and Infant Mortality</a><p class="source-desc">Ιστορικά στοιχεία για τη μείωση της παιδικής και βρεφικής θνησιμότητας ανά τους αιώνες.</p></div></li>
+          <li><div class="source-item-content"><a href="https://data.unicef.org/topic/child-survival/under-five-mortality/" target="_blank" rel="noopener noreferrer">UNICEF / UN IGME — Under-five mortality</a><p class="source-desc">Σύγχρονες εκτιμήσεις του ΟΗΕ και της UNICEF για τη θνησιμότητα παιδιών κάτω των πέντε ετών.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/History_of_medicine" target="_blank" rel="noopener noreferrer">Wikipedia — History of medicine</a><p class="source-desc">Γενική επισκόπηση των μεγάλων σταθμών της ιστορίας της ιατρικής από την αρχαιότητα έως σήμερα.</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.britannica.com/science/history-of-medicine" target="_blank" rel="noopener noreferrer">Britannica — History of medicine</a><p class="source-desc">Αναλυτικό άρθρο αναφοράς για τη διαμόρφωση των ιστορικών περιόδων της ιατρικής επιστήμης.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Hippocratic_Oath" target="_blank" rel="noopener noreferrer">Wikipedia — Hippocratic Oath</a><p class="source-desc">Πληροφορίες για τον Όρκο του Ιπποκράτη και τη σημασία του στην ιατρική δεοντολογία.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Hippocrates" target="_blank" rel="noopener noreferrer">Wikipedia — Hippocrates</a><p class="source-desc">Βιογραφικά στοιχεία και η συμβολή του Ιπποκράτη στην κλινική παρατήρηση.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Primum_non_nocere" target="_blank" rel="noopener noreferrer">Κέντρο Ελληνικής Γλώσσας / Wikipedia (Primum non nocere)</a><p class="source-desc">Πρωτογενής μαρτυρία από τις «Επιδημίες» για την αρχή «ωφελέειν ή μη βλάπτειν».</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Herophilus" target="_blank" rel="noopener noreferrer">Wikipedia — Herophilus</a><p class="source-desc">Στοιχεία για τις ανατομικές μελέτες του Ηρόφιλου και τη μαρτυρία για την αξία της υγείας.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Erasistratus" target="_blank" rel="noopener noreferrer">Wikipedia — Erasistratus</a><p class="source-desc">Η συμβολή του Ερασίστρατου στη μελέτη του νευρικού συστήματος στην Αλεξάνδρεια.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/The_Canon_of_Medicine" target="_blank" rel="noopener noreferrer">Wikipedia — The Canon of Medicine</a><p class="source-desc">Παρουσίαση του πεντάτομου έργου «Κανόνας της Ιατρικής» (1025 μ.Χ.) του Αβικέννα.</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.jameslindlibrary.org/articles/ibn-sinas-canon-of-medicine/" target="_blank" rel="noopener noreferrer">James Lind Library — Ibn Sina’s Canon of Medicine</a><p class="source-desc">Πρωτογενής μαρτυρία του Ιμπν Σίνα για τον ορισμό και τον σκοπό της ιατρικής.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Andreas_Vesalius" target="_blank" rel="noopener noreferrer">Wikipedia — Andreas Vesalius</a><p class="source-desc">Το έργο του Ανδρέα Βεσάλιου και η θεμελίωση της σύγχρονης εμπειρικής ανατομίας.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/De_humani_corporis_fabrica_libri_septem" target="_blank" rel="noopener noreferrer">Wikipedia — De humani corporis fabrica</a><p class="source-desc">Περιγραφή του εμβληματικού συγγράμματος του Βεσάλιου (1543) που διόρθωσε παλαιές πλάνες.</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.facs.org/" target="_blank" rel="noopener noreferrer">American College of Surgeons — De humani corporis fabrica</a><p class="source-desc">Απόσπασμα από τον πρόλογο του Βεσάλιου υπέρ της άμεσης ανατομικής παρατήρησης.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/William_Harvey" target="_blank" rel="noopener noreferrer">Wikipedia — William Harvey</a><p class="source-desc">Πληροφορίες για τη ζωή και την έρευνα του Άγγλου ιατρού William Harvey.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Exercitatio_Anatomica_de_Motu_Cordis_et_Sanguinis_in_Animalibus" target="_blank" rel="noopener noreferrer">Wikipedia — De Motu Cordis</a><p class="source-desc">Η απόδειξη της κυκλοφορίας του αίματος σε κλειστό σύστημα αρτηριών και φλεβών (1628).</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.cambridge.org/" target="_blank" rel="noopener noreferrer">Cambridge University Press — De Motu Cordis</a><p class="source-desc">Πρωτογενής μαρτυρία του Harvey για την κυκλική κίνηση του αίματος από την καρδιά.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Antonie_van_Leeuwenhoek" target="_blank" rel="noopener noreferrer">Wikipedia — Antonie van Leeuwenhoek</a><p class="source-desc">Η κατασκευή μικροσκοπικών φακών και η ανακάλυψη μονοκύτταρων οργανισμών.</p></div></li>
+          <li><div class="source-item-content"><a href="https://lensonleeuwenhoek.net/" target="_blank" rel="noopener noreferrer">Lens on Leeuwenhoek — Letter 18 (1676)</a><p class="source-desc">Επιστολή του van Leeuwenhoek προς τη Royal Society με την περιγραφή των μικροοργανισμών.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Edward_Jenner" target="_blank" rel="noopener noreferrer">Wikipedia — Edward Jenner</a><p class="source-desc">Ιστορικά στοιχεία για την ανάπτυξη του πρώτου εμβολίου κατά της ευλογιάς (1796).</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/James_Phipps" target="_blank" rel="noopener noreferrer">Wikipedia — James Phipps</a><p class="source-desc">Η ιστορία του οκτάχρονου James Phipps, πρώτου λήπτη του εμβολίου του Jenner.</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.gutenberg.org/ebooks/29414" target="_blank" rel="noopener noreferrer">Project Gutenberg — Edward Jenner, An Inquiry (1798)</a><p class="source-desc">Πρωτότυπη καταγραφή της περίπτωσης εμβολιασμού με δαμαλίτιδα από τον Jenner.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Ether_Dome" target="_blank" rel="noopener noreferrer">Wikipedia — Ether Dome</a><p class="source-desc">Η πρώτη δημόσια επίδειξη χειρουργικής αναισθησίας με αιθέρα το 1846 και οι μαρτυρίες της.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/William_T._G._Morton" target="_blank" rel="noopener noreferrer">Wikipedia — William T. G. Morton</a><p class="source-desc">Ο ρόλος του οδοντιάτρου Morton στην εφαρμογή του αιθέρα ως αναισθητικού.</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.britannica.com/biography/Florence-Nightingale" target="_blank" rel="noopener noreferrer">Britannica — Florence Nightingale</a><p class="source-desc">Βιογραφία της πρωτοπόρου της σύγχρονης νοσηλευτικής και της υγειονομικής στατιστικής.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Florence_Nightingale" target="_blank" rel="noopener noreferrer">Wikipedia — Florence Nightingale</a><p class="source-desc">Η συμβολή της Nightingale στη βελτίωση της υγιεινής των νοσοκομείων.</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.oxfordreference.com/" target="_blank" rel="noopener noreferrer">Oxford Reference — Notes on Hospitals</a><p class="source-desc">Πρωτογενής μαρτυρία της Nightingale: «ένα νοσοκομείο πρέπει να μη βλάπτει τους ασθενείς».</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.pasteur.fr/en/research-journal/news/louis-pasteur-s-vaccine-against-rabies" target="_blank" rel="noopener noreferrer">Institut Pasteur — Rabies Vaccine</a><p class="source-desc">Η ανάπτυξη και η πρώτη επιτυχής εφαρμογή του εμβολίου κατά της λύσσας (1885).</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Joseph_Meister" target="_blank" rel="noopener noreferrer">Wikipedia — Joseph Meister</a><p class="source-desc">Η περίπτωση του Joseph Meister, πρώτου ανθρώπου που σώθηκε με το εμβόλιο της λύσσας.</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.academie-sciences.fr/" target="_blank" rel="noopener noreferrer">Académie des sciences (26 oct. 1885)</a><p class="source-desc">Η ανακοίνωση του Louis Pasteur για τη δύσκολη απόφαση να δοκιμάσει τη μέθοδό του.</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.acs.org/education/whatischemistry/landmarks/flemingpenicillin.html" target="_blank" rel="noopener noreferrer">ACS — Discovery of Penicillin</a><p class="source-desc">Επιστημονική παρουσίαση της ανακάλυψης και της μαζικής παραγωγής της πενικιλίνης.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Anne_Miller_(patient)" target="_blank" rel="noopener noreferrer">Wikipedia — Anne Miller (patient)</a><p class="source-desc">Η ιστορία της πρώτης ασθενούς που σώθηκε από βαριά λοίμωξη χάρη στην πενικιλίνη.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Alexander_Fleming" target="_blank" rel="noopener noreferrer">Wikipedia — Alexander Fleming (1929 paper)</a><p class="source-desc">Απόσπασμα από τη δημοσίευση του Fleming το 1929 για τις βακτηριολυτικές ιδιότητες της μούχλας.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Wilhelm_R%C3%B6ntgen" target="_blank" rel="noopener noreferrer">Wikipedia — Wilhelm Röntgen</a><p class="source-desc">Η ανακάλυψη των ακτίνων Χ (1895) και η επανάσταση στη διαγνωστική απεικόνιση.</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.nobelprize.org/prizes/physics/1901/rontgen/biographical/" target="_blank" rel="noopener noreferrer">Nobel Prize 1901 — Physics</a><p class="source-desc">Επίσημο βιογραφικό του Röntgen με αφορμή το πρώτο Νόμπελ Φυσικής.</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.siemens-healthineers.com/" target="_blank" rel="noopener noreferrer">Siemens Healthineers History / Wikipedia</a><p class="source-desc">Η ιστορική αντίδραση της Anna Bertha Röntgen στην πρώτη ακτινογραφία του χεριού της.</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.kcl.ac.uk/the-story-of-photo-51" target="_blank" rel="noopener noreferrer">King’s College London — Photo 51</a><p class="source-desc">Η συμβολή της Rosalind Franklin και της «Φωτογραφίας 51» στην αποκάλυψη της δομής του DNA.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Photo_51" target="_blank" rel="noopener noreferrer">Wikipedia — Photo 51</a><p class="source-desc">Ιστορικά και επιστημονικά στοιχεία για την περίθλαση ακτίνων Χ της διπλής έλικας.</p></div></li>
+          <li><div class="source-item-content"><a href="https://lettersofnote.com/" target="_blank" rel="noopener noreferrer">Letters of Note — Rosalind Franklin (1940)</a><p class="source-desc">Επιστολή της Rosalind Franklin για τη σχέση της επιστήμης με την καθημερινή ζωή.</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.nobelprize.org/prizes/chemistry/2020/press-release/" target="_blank" rel="noopener noreferrer">Nobel Prize 2020 — Chemistry</a><p class="source-desc">Η βράβευση των Emmanuelle Charpentier και Jennifer Doudna για τη μέθοδο CRISPR.</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.nobelprize.org/prizes/medicine/2023/press-release/" target="_blank" rel="noopener noreferrer">Nobel Prize 2023 — Medicine</a><p class="source-desc">Η βράβευση των Katalin Karikó και Drew Weissman για την τεχνολογία εμβολίων mRNA.</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.nobelprize.org/prizes/medicine/2023/kariko/lecture/" target="_blank" rel="noopener noreferrer">Nobel Prize — Katalin Karikó Lecture (2023)</a><p class="source-desc">Απόσπασμα από τη διάλεξη Νόμπελ για τη 60ετή πορεία του mRNA μέχρι τα εμβόλια.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Plague_of_Athens" target="_blank" rel="noopener noreferrer">Wikipedia — Plague of Athens</a><p class="source-desc">Ιστορικό πλαίσιο για τον καταστροφικό λοιμό της Αθήνας κατά τον Πελοποννησιακό Πόλεμο.</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.greek-language.gr/digitalResources/ancient_greek/library/index.html" target="_blank" rel="noopener noreferrer">Πύλη για την Ελληνική Γλώσσα — Θουκυδίδης 2.48 &amp; 2.51</a><p class="source-desc">Αυθεντική μαρτυρία του Θουκυδίδη για τα συμπτώματα και την ανοσία στον λοιμό των Αθηνών.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Antonine_Plague" target="_blank" rel="noopener noreferrer">Wikipedia — Antonine Plague</a><p class="source-desc">Στοιχεία για τον λοιμό του Αντωνίνου και την περιγραφή του από τον Γαληνό.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Humorism" target="_blank" rel="noopener noreferrer">Wikipedia — Humorism</a><p class="source-desc">Παρουσίαση της αρχαίας θεωρίας των τεσσάρων χυμών του ανθρώπινου σώματος.</p></div></li>
+          <li><div class="source-item-content"><a href="https://pergamos.lib.uoa.gr/" target="_blank" rel="noopener noreferrer">ΕΚΠΑ (Πέργαμος) — Περὶ φύσιος ἀνθρώπου</a><p class="source-desc">Ιπποκρατική μαρτυρία για το αίμα, το φλέγμα, την κίτρινη και τη μαύρη χολή.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Bloodletting" target="_blank" rel="noopener noreferrer">Wikipedia — Bloodletting</a><p class="source-desc">Ιστορική επισκόπηση των επικίνδυνων πρακτικών αφαίμαξης και καυτηριασμού.</p></div></li>
+          <li><div class="source-item-content"><a href="https://oll.libertyfund.org/" target="_blank" rel="noopener noreferrer">Online Library of Liberty — Tobias Lear (1799)</a><p class="source-desc">Ημερολογιακή μαρτυρία για τις εξαντλητικές αφαιμάξεις στον George Washington.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Plague_of_Justinian" target="_blank" rel="noopener noreferrer">Wikipedia — Plague of Justinian</a><p class="source-desc">Πληροφορίες για την πανδημία πανώλης που έπληξε τη Βυζαντινή Αυτοκρατορία.</p></div></li>
+          <li><div class="source-item-content"><a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Procopius/Wars/2C*.html" target="_blank" rel="noopener noreferrer">LacusCurtius — Procopius, Wars 2.22</a><p class="source-desc">Αυθεντική περιγραφή του Προκόπιου Καισαρείας για τη σφοδρότητα του λοιμού.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Black_Death" target="_blank" rel="noopener noreferrer">Wikipedia — Black Death</a><p class="source-desc">Ο Μαύρος Θάνατος του 14ου αιώνα και οι κοινωνικές και υγειονομικές του επιπτώσεις.</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.cdc.gov/quarantine/historyquarantine.html" target="_blank" rel="noopener noreferrer">CDC — History of Quarantine</a><p class="source-desc">Η γέννηση της καραντίνας στα μεσαιωνικά λιμάνια για τον περιορισμό της πανώλης.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Agnolo_di_Tura" target="_blank" rel="noopener noreferrer">Wikipedia — Agnolo di Tura</a><p class="source-desc">Συγκλονιστική μαρτυρία από το Χρονικό της Σιένα (1348) για τις απώλειες του Μαύρου Θανάτου.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/History_of_syphilis" target="_blank" rel="noopener noreferrer">Wikipedia — History of syphilis</a><p class="source-desc">Η ιστορία της σύφιλης και οι τοξικές θεραπείες με υδράργυρο πριν τα αντιβιοτικά.</p></div></li>
+          <li><div class="source-item-content"><a href="https://pmc.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer">PMC / NIH — Ulrich von Hutten</a><p class="source-desc">Προσωπική μαρτυρία ασθενούς (1519) για την επώδυνη αγωγή με υδράργυρο.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/James_Lind" target="_blank" rel="noopener noreferrer">Wikipedia — James Lind</a><p class="source-desc">Ο Σκωτσέζος ιατρός που διεξήγαγε μία από τις πρώτες ελεγχόμενες κλινικές δοκιμές.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Scurvy" target="_blank" rel="noopener noreferrer">Wikipedia — Scurvy</a><p class="source-desc">Πληροφορίες για το σκορβούτο, την έλλειψη βιταμίνης C και τις καθυστερήσεις στην πρόληψη.</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.jameslindlibrary.org/lind-j-1753/" target="_blank" rel="noopener noreferrer">James Lind Library — A Treatise of the Scurvy (1753)</a><p class="source-desc">Πρωτότυπη περιγραφή του πειράματος του Lind με 12 ναύτες στο πλοίο HMS Salisbury.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Ignaz_Semmelweis" target="_blank" rel="noopener noreferrer">Wikipedia — Ignaz Semmelweis</a><p class="source-desc">Η ανακάλυψη της σημασίας του πλυσίματος χεριών και η απόρριψή της από το κατεστημένο.</p></div></li>
+          <li><div class="source-item-content"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3881728/" target="_blank" rel="noopener noreferrer">PMC / NIH — Ignaz Semmelweis</a><p class="source-desc">Ιστορική ανάλυση του έργου του Semmelweis στον έλεγχο του επιλόχειου πυρετού.</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.jameslindlibrary.org/semmelweis-ip-1861/" target="_blank" rel="noopener noreferrer">James Lind Library — Semmelweis (1861)</a><p class="source-desc">Απόσπασμα από το βιβλίο του Semmelweis για τις κλινικές του παρατηρήσεις στη Βιέννη.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Joseph_Lister" target="_blank" rel="noopener noreferrer">Wikipedia — Joseph Lister</a><p class="source-desc">Η εισαγωγή της χειρουργικής αντισηψίας και η μείωση της μετεγχειρητικής σήψης.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikisource.org/wiki/On_the_Antiseptic_Principle_in_the_Practice_of_Surgery" target="_blank" rel="noopener noreferrer">Wikisource — Joseph Lister (The Lancet, 1867)</a><p class="source-desc">Πρωτογενής δημοσίευση του Lister για τη χρήση καρβολικού οξέος σε ανοιχτά κατάγματα.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/1854_Broad_Street_cholera_outbreak" target="_blank" rel="noopener noreferrer">Wikipedia — 1854 Broad Street cholera outbreak</a><p class="source-desc">Η επιδημία χολέρας στο Σόχο του Λονδίνου που οδήγησε στη σύγχρονη επιδημιολογία.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/John_Snow" target="_blank" rel="noopener noreferrer">Wikipedia — John Snow</a><p class="source-desc">Ο ιατρός που χαρτογράφησε τα κρούσματα και εντόπισε τη μολυσμένη αντλία νερού.</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.ph.ucla.edu/epi/snow/snowbook.html" target="_blank" rel="noopener noreferrer">UCLA John Snow Archive (1855)</a><p class="source-desc">Μαρτυρία του John Snow για την κατακόρυφη πτώση κρουσμάτων μετά την αφαίρεση του μοχλού.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Great_Stink" target="_blank" rel="noopener noreferrer">Wikipedia — Great Stink</a><p class="source-desc">Η «Μεγάλη Δυσοσμία» του 1858 στον Τάμεση που επέβαλε έργα αποχέτευσης στο Λονδίνο.</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.chemteam.info/Chem-History/Faraday-Letter-1855.html" target="_blank" rel="noopener noreferrer">ChemTeam — Faraday’s Letter to The Times (1855)</a><p class="source-desc">Επιστολή του Michael Faraday που περιγράφει τον Τάμεση ως «πραγματικό υπόνομο».</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Spanish_flu" target="_blank" rel="noopener noreferrer">Wikipedia — Spanish flu</a><p class="source-desc">Η πανδημία της ισπανικής γρίπης του 1918 με δεκάδες εκατομμύρια θύματα παγκοσμίως.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/1918_Philadelphia_Liberty_Loans_Parade" target="_blank" rel="noopener noreferrer">Wikipedia — 1918 Philadelphia Parade</a><p class="source-desc">Παράδειγμα των συνεπειών της καθυστέρησης περιοριστικών μέτρων σε πανδημία.</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.digitalhistory.uh.edu/" target="_blank" rel="noopener noreferrer">University of Houston — Digital History (Camp Devens)</a><p class="source-desc">Συγκλονιστική επιστολή του ιατρού Roy Grist από στρατιωτικό νοσοκομείο το 1918.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Thalidomide_scandal" target="_blank" rel="noopener noreferrer">Wikipedia — Thalidomide scandal</a><p class="source-desc">Η τραγωδία της θαλιδομίδης που οδήγησε σε αυστηρούς κανόνες φαρμακοεπαγρύπνησης.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Frances_Oldham_Kelsey" target="_blank" rel="noopener noreferrer">Wikipedia — Frances Oldham Kelsey</a><p class="source-desc">Η επιστήμονας του FDA που απέτρεψε την κυκλοφορία της θαλιδομίδης στις ΗΠΑ.</p></div></li>
+          <li><div class="source-item-content"><a href="https://19thnews.org/" target="_blank" rel="noopener noreferrer">The 19th / Wikipedia — Frances Oldham Kelsey</a><p class="source-desc">Πρωτογενής μαρτυρία από την επιστολή της Kelsey που απαιτούσε αποδείξεις ασφάλειας.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Tuskegee_Syphilis_Study" target="_blank" rel="noopener noreferrer">Wikipedia — Tuskegee Syphilis Study</a><p class="source-desc">Το ανήθικο πείραμα Tuskegee που ανέδειξε την ανάγκη αυστηρών κωδίκων βιοηθικής.</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.cnn.com/" target="_blank" rel="noopener noreferrer">CNN / White House Apology (May 16, 1997)</a><p class="source-desc">Μαρτυρία του επιζώντος Herman Shaw κατά την επίσημη απολογία στον Λευκό Οίκο.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Howard_Dully" target="_blank" rel="noopener noreferrer">Wikipedia — Howard Dully</a><p class="source-desc">Η προσωπική ιστορία του Howard Dully, που υποβλήθηκε σε λοβοτομή σε ηλικία 12 ετών.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Lobotomy" target="_blank" rel="noopener noreferrer">Wikipedia — Lobotomy</a><p class="source-desc">Ιστορική καταγραφή της κατάχρησης της λοβοτομής στην ψυχιατρική του 20ού αιώνα.</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.npr.org/" target="_blank" rel="noopener noreferrer">NPR / StoryCorps — My Lobotomy (2005)</a><p class="source-desc">Ραδιοφωνική μαρτυρία του Howard Dully για το αποτύπωμα της επέμβασης στη ζωή του.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Henrietta_Lacks" target="_blank" rel="noopener noreferrer">Wikipedia — Henrietta Lacks</a><p class="source-desc">Η υπόθεση της Henrietta Lacks και το θεμελιώδες ζήτημα της ενημερωμένης συναίνεσης.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/HeLa" target="_blank" rel="noopener noreferrer">Wikipedia — HeLa</a><p class="source-desc">Η τεράστια συμβολή των κυττάρων HeLa στη σύγχρονη βιοϊατρική έρευνα.</p></div></li>
+          <li><div class="source-item-content"><a href="https://en.wikipedia.org/wiki/Lancet_MMR_autism_fraud" target="_blank" rel="noopener noreferrer">Wikipedia — Lancet MMR autism fraud</a><p class="source-desc">Η ανακληθείσα μελέτη που πυροδότησε παραπληροφόρηση κατά του εμβολιασμού.</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.who.int/news-room/fact-sheets/detail/measles" target="_blank" rel="noopener noreferrer">WHO — Measles</a><p class="source-desc">Επίσημα δεδομένα του ΠΟΥ για την ιλαρά και τη σημασία της συλλογικής ανοσίας.</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.encephalitis.info/" target="_blank" rel="noopener noreferrer">Encephalitis International — Roald Dahl (1986)</a><p class="source-desc">Ανοιχτή επιστολή του συγγραφέα Roald Dahl υπέρ του εμβολιασμού μετά την απώλεια της κόρης του.</p></div></li>
+          <li><div class="source-item-content"><a href="https://pubmed.ncbi.nlm.nih.gov/31649194/" target="_blank" rel="noopener noreferrer">PubMed / NIH — Obermeyer et al. (2019)</a><p class="source-desc">Επιστημονική μελέτη στο Science για την αλγοριθμική μεροληψία στην ιατρική Τ.Ν.</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance" target="_blank" rel="noopener noreferrer">WHO — Antimicrobial Resistance</a><p class="source-desc">Επίσημο δελτίο του ΠΟΥ για την παγκόσμια απειλή των ανθεκτικών στα αντιβιοτικά μικροβίων.</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.nobelprize.org/prizes/medicine/1945/fleming/lecture/" target="_blank" rel="noopener noreferrer">Nobel Prize — Alexander Fleming Lecture (1945)</a><p class="source-desc">Η προειδοποίηση του Fleming στη διάλεξη Νόμπελ για τη μικροβιακή αντοχή.</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.who.int/health-topics/human-genome-editing" target="_blank" rel="noopener noreferrer">WHO — Human Genome Editing</a><p class="source-desc">Κατευθυντήριες γραμμές του ΠΟΥ για την ασφαλή και ηθική επεξεργασία γονιδιώματος.</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.who.int/publications/i/item/9789240029200" target="_blank" rel="noopener noreferrer">WHO — Ethics of AI for Health</a><p class="source-desc">Αρχές βιοηθικής του ΠΟΥ για τη διαφανή και δίκαιη χρήση Τεχνητής Νοημοσύνης στην υγεία.</p></div></li>
+          <li><div class="source-item-content"><a href="https://www.nobelprize.org/prizes/chemistry/2020/doudna/facts/" target="_blank" rel="noopener noreferrer">Jennifer Doudna &amp; Samuel Sternberg — A Crack in Creation (2017)</a><p class="source-desc">Μαρτυρία της Jennifer Doudna για την ευθύνη χρήσης της τεχνολογίας CRISPR.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-tinted" aria-labelledby="info-next-heading">
+      <div class="container school-band reveal">
+        <div class="school-band-copy">
+          <h2 id="info-next-heading" class="section-title">Εξερευνήστε την εργασία μας</h2>
+          <p class="section-intro">
+            Δοκιμάστε το εκπαιδευτικό μας παιχνίδι, δείτε το υλικό των βίντεο και γνωρίστε τους επιστήμονες που προσεγγίζουμε για συνεντεύξεις.
+          </p>
+        </div>
+        <a href="index.html#home" class="btn-primary">Επιστροφή στην αρχική</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-block">
+        <p class="footer-title">Ιστορία της Ιατρικής</p>
+        <p class="footer-note">
+          Μαθητική συμμετοχή στον διαγωνισμό του Εθνικού και Καποδιστριακού Πανεπιστημίου Αθηνών (ΕΚΠΑ).
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Σύνδεσμοι υποσέλιδου">
+        <a href="index.html#home">Αρχική</a>
+        <a href="index.html#game">Το Παιχνίδι</a>
+        <a href="index.html#videos">Βίντεο</a>
+        <a href="index.html#interviews">Συνεντεύξεις</a>
+        <a href="index.html#articles">Άρθρα</a>
+        <a href="info.html">Πληροφορίες</a>
+        <a href="team.html">Η Ομάδα μας</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

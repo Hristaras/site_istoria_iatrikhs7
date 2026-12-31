@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>the Homo Educandus Αγωγή life simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- INTRO TITLE SCREEN -->
+  <section id="intro-screen" class="screen active" aria-label="Εισαγωγή">
+    <div class="intro-chalk-dust" aria-hidden="true"></div>
+    <div class="intro-content">
+      <div class="intro-crest" aria-hidden="true">
+        <svg viewBox="0 0 80 80" width="76" height="76" fill="none">
+          <circle cx="40" cy="40" r="36" stroke="#d9a83e" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <circle cx="40" cy="40" r="30" fill="#183029" stroke="#d9a83e" stroke-width="1.5"/>
+          <!-- Classical column / owl book emblem -->
+          <path d="M24 52 H56 M27 52 V31 M35 52 V31 M45 52 V31 M53 52 V31 M23 31 H57 L40 20 Z" stroke="#f5e9c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="40" cy="26.5" r="2" fill="#d9a83e"/>
+        </svg>
+      </div>
+      <h1 class="intro-title">
+        <span class="intro-line-top">the</span>
+        <span class="intro-line-main">Homo Educandus Αγωγή</span>
+        <span class="intro-line-bottom">life simulator</span>
+      </h1>
+      <p class="intro-subtitle">Εξέταση Ιστορίας της Ιατρικής: Ο Λοιμός των Αθηνών</p>
+      <div class="intro-progress-track" aria-hidden="true">
+        <div class="intro-progress-bar" id="intro-progress-bar"></div>
+      </div>
+      <button type="button" id="skip-intro-btn" class="intro-skip-btn">Συνέχεια τώρα</button>
+    </div>
+  </section>
+
+  <!-- MAIN CLASSROOM GAME SCREEN -->
+  <main id="game-screen" class="screen" aria-hidden="true">
+    <!-- Top HUD -->
+    <header class="hud-bar">
+      <div class="hud-brand">
+        <span class="hud-school-name">Homo Educandus Αγωγή</span>
+        <span class="hud-topic">Ο Λοιμός των Αθηνών</span>
+      </div>
+
+      <div class="hud-metrics">
+        <div class="hud-stat" title="Πρόοδος ερωτήσεων">
+          <span class="hud-label">Ερώτηση</span>
+          <span class="hud-value" id="hud-question-num">1 / 15</span>
+        </div>
+
+        <div class="hud-stat" title="Σωστές απαντήσεις">
+          <span class="hud-label">Σωστές</span>
+          <span class="hud-value hud-score" id="hud-score">0</span>
+        </div>
+
+        <div class="hud-stat hud-mistakes-box" title="Λάθη (στα 4 καλεί τους γονείς)">
+          <span class="hud-label">Λάθη</span>
+          <div class="mistake-pips" id="mistake-pips" aria-label="Λάθη: 0 από 4">
+            <span class="pip" data-pip="1"></span>
+            <span class="pip" data-pip="2"></span>
+            <span class="pip" data-pip="3"></span>
+            <span class="pip" data-pip="4"></span>
+          </div>
+        </div>
+
+        <div class="hud-mood" id="hud-mood-box">
+          <span class="hud-label">Διάθεση</span>
+          <span class="hud-mood-text" id="hud-mood-text">Ήρεμος</span>
+        </div>
+
+        <button type="button" id="sound-toggle-btn" class="icon-btn" aria-label="Ήχος ενεργός" title="Ενεργοποίηση / Σίγαση ήχου">
+          <svg id="sound-on-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="sound-off-icon" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Classroom Stage -->
+    <div class="classroom-layout" id="classroom-layout">
+      <!-- Left / Upper: Visual Classroom Stage with Chalkboard + Cartoon Teacher -->
+      <section class="stage-pane" aria-label="Αίθουσα διδασκαλίας">
+        <!-- Classroom Wall Background -->
+        <div class="classroom-wall">
+          <!-- Sunlit Window on right -->
+          <div class="classroom-window" aria-hidden="true">
+            <div class="window-pane"></div>
+            <div class="window-pane"></div>
+            <div class="window-pane"></div>
+            <div class="window-pane"></div>
+          </div>
+
+          <!-- Wall Clock -->
+          <div class="wall-clock" aria-hidden="true">
+            <div class="clock-hand hour"></div>
+            <div class="clock-hand minute"></div>
+            <div class="clock-center"></div>
+          </div>
+
+          <!-- Green Chalkboard -->
+          <div class="chalkboard">
+            <div class="chalkboard-inner">
+              <div class="chalk-header">ΙΣΤΟΡΙΑ ΤΗΣ ΙΑΤΡΙΚΗΣ</div>
+              <div class="chalk-title">Ο Λοιμός των Αθηνών</div>
+              <div class="chalk-sub">430 π.Χ. · Θουκυδίδης</div>
+              <!-- Chalk doodle of Parthenon & Caduceus -->
+              <svg class="chalk-doodle" viewBox="0 0 180 56" fill="none" aria-hidden="true">
+                <path d="M12 48 H84 M16 48 V24 M28 48 V24 M40 48 V24 M52 48 V24 M64 48 V24 M76 48 V24 M10 24 H86 L48 8 Z" stroke="rgba(255,255,255,0.22)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M118 46 Q135 30 152 36 T174 20" stroke="rgba(255,255,255,0.22)" stroke-width="1.8" stroke-dasharray="3 4"/>
+                <circle cx="152" cy="36" r="3" fill="rgba(255,255,255,0.25)"/>
+              </svg>
+            </div>
+            <div class="chalk-tray">
+              <span class="chalk-stick"></span>
+              <span class="chalk-stick short"></span>
+              <span class="chalk-eraser"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comic Speech Bubble -->
+        <div class="speech-bubble" id="speech-bubble" role="status" aria-live="polite">
+          <p id="teacher-speech">Καλημέρα! Κάτσε στο θρανίο σου...</p>
+        </div>
+
+        <!-- Cartoon Teacher Actor -->
+        <div class="teacher-stage-floor">
+          <div class="teacher-actor entering" id="teacher-actor" data-anger="0">
+            <!-- Anger VFX (Steam puffs & sweat/vein) -->
+            <div class="steam-cloud steam-left" aria-hidden="true"></div>
+            <div class="steam-cloud steam-right" aria-hidden="true"></div>
+
+            <!-- Full Articulated Cartoon Teacher SVG -->
+            <svg class="teacher-svg" viewBox="0 0 220 310" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Καρτούν καθηγητής">
+              <!-- Ground Shadow -->
+              <ellipse class="t-shadow" cx="110" cy="296" rx="54" ry="9" fill="rgba(22, 27, 24, 0.22)"/>
+
+              <!-- LEGS (articulated for walking) -->
+              <g class="t-leg-left">
+                <path d="M90 218 L86 276" stroke="#2c3540" stroke-width="18" stroke-linecap="round"/>
+                <path d="M74 282 C74 274 96 272 99 282 L100 288 C100 291 96 292 92 292 H73 C70 292 70 287 74 282 Z" fill="#2c1e16"/>
+              </g>
+              <g class="t-leg-right">
+                <path d="M128 218 L132 276" stroke="#232b34" stroke-width="18" stroke-linecap="round"/>
+                <path d="M120 282 C122 272 145 274 147 282 C150 287 149 292 145 292 H125 C121 292 119 288 120 282 Z" fill="#2c1e16"/>
+              </g>
+
+              <!-- UPPER BODY GROUP (bobs during walk / shakes during rage) -->
+              <g class="t-upper-body">
+                <!-- Left Arm (holds gradebook/clipboard) -->
+                <g class="t-arm-left">
+                  <path d="M72 142 C52 158 46 184 56 206" stroke="#6b5344" stroke-width="18" stroke-linecap="round"/>
+                  <!-- Elbow patch -->
+                  <ellipse cx="53" cy="176" rx="6" ry="8" fill="#473428" transform="rotate(14 53 176)"/>
+                  <!-- Hand -->
+                  <circle cx="58" cy="210" r="10" class="t-skin"/>
+                  <!-- Red Gradebook / Βαθμολόγιο -->
+                  <g transform="translate(30, 192) rotate(-14)">
+                    <rect x="0" y="0" width="34" height="44" rx="4" fill="#a82a2a" stroke="#5d1414" stroke-width="2"/>
+                    <rect x="5" y="6" width="24" height="32" rx="2" fill="#fbf5e6"/>
+                    <line x1="9" y1="13" x2="25" y2="13" stroke="#b8ab96" stroke-width="2"/>
+                    <line x1="9" y1="20" x2="23" y2="20" stroke="#b8ab96" stroke-width="2"/>
+                    <line x1="9" y1="27" x2="25" y2="27" stroke="#c94131" stroke-width="2"/>
+                  </g>
+                </g>
+
+                <!-- Torso / Tweed Jacket -->
+                <path d="M70 132 C70 120 150 120 150 132 L156 222 C156 230 148 234 140 234 H80 C72 234 64 230 64 222 Z" fill="#7c6250" stroke="#4f3d31" stroke-width="2.5"/>
+                <!-- Shirt V-neck -->
+                <polygon points="94,124 126,124 110,174" fill="#f7f4eb"/>
+                <!-- Tie -->
+                <g class="t-tie">
+                  <polygon points="105,127 115,127 113,136 107,136" fill="#1e4e79"/>
+                  <polygon points="107,136 113,136 118,176 110,185 102,176" fill="#1e4e79" stroke="#133452" stroke-width="1.5"/>
+                  <line x1="106" y1="148" x2="115" y2="144" stroke="#d9a83e" stroke-width="2"/>
+                  <line x1="104" y1="162" x2="116" y2="158" stroke="#d9a83e" stroke-width="2"/>
+                </g>
+                <!-- Jacket lapels -->
+                <path d="M93 124 L82 146 L94 152 L88 160 L108 186" stroke="#4f3d31" stroke-width="2.5" fill="#6b5344" stroke-linejoin="round"/>
+                <path d="M127 124 L138 146 L126 152 L132 160 L112 186" stroke="#4f3d31" stroke-width="2.5" fill="#6b5344" stroke-linejoin="round"/>
+                <!-- Jacket Buttons -->
+                <circle cx="110" cy="196" r="3.5" fill="#3a2c22"/>
+                <circle cx="110" cy="214" r="3.5" fill="#3a2c22"/>
+                <!-- Pocket with Red Pen -->
+                <rect x="122" y="160" width="20" height="5" rx="2" fill="#4f3d31"/>
+                <line x1="136" y1="160" x2="139" y2="149" stroke="#d63031" stroke-width="3" stroke-linecap="round"/>
+
+                <!-- Right Arm (holds wooden pointer OR phone on 4th mistake!) -->
+                <g class="t-arm-right">
+                  <path d="M148 142 C168 156 174 182 166 204" stroke="#6b5344" stroke-width="18" stroke-linecap="round"/>
+                  <!-- Hand -->
+                  <circle cx="164" cy="207" r="10" class="t-skin"/>
+                  <!-- Wooden Pointer -->
+                  <g class="t-pointer">
+                    <line x1="164" y1="205" x2="210" y2="152" stroke="#c8924d" stroke-width="4.5" stroke-linecap="round"/>
+                    <circle cx="210" cy="152" r="2.8" fill="#5e3e1c"/>
+                  </g>
+                </g>
+
+                <!-- Phone-Calling Arm (hidden until anger=4) -->
+                <g class="t-arm-phone">
+                  <path d="M146 142 C172 138 176 108 158 92" stroke="#6b5344" stroke-width="18" stroke-linecap="round"/>
+                  <circle cx="155" cy="89" r="10" class="t-skin"/>
+                  <!-- Smartphone -->
+                  <rect x="148" y="68" width="16" height="28" rx="3" fill="#222a33" stroke="#111" stroke-width="1.5" transform="rotate(-12 156 82)"/>
+                  <rect x="150" y="72" width="12" height="19" rx="1" fill="#5cd6ff" transform="rotate(-12 156 82)"/>
+                  <!-- Sound waves from phone -->
+                  <path class="phone-wave" d="M172 72 Q180 78 172 86" stroke="#c94131" stroke-width="2.5" stroke-linecap="round"/>
+                  <path class="phone-wave" d="M178 66 Q189 78 178 92" stroke="#c94131" stroke-width="2.5" stroke-linecap="round"/>
+                </g>
+
+                <!-- Neck -->
+                <rect x="99" y="106" width="22" height="22" rx="6" class="t-skin"/>
+
+                <!-- HEAD GROUP -->
+                <g class="t-head">
+                  <!-- Ears -->
+                  <circle cx="67" cy="76" r="10" class="t-skin" stroke="#b98463" stroke-width="1.5"/>
+                  <circle cx="153" cy="76" r="10" class="t-skin" stroke="#b98463" stroke-width="1.5"/>
+
+                  <!-- Face Base -->
+                  <rect x="70" y="34" width="80" height="86" rx="36" class="t-skin" stroke="#b98463" stroke-width="2"/>
+
+                  <!-- Anger Flush Overlay (opacity controlled by data-anger) -->
+                  <rect class="t-flush" x="70" y="34" width="80" height="86" rx="36" fill="url(#angerGrad)"/>
+
+                  <!-- Rosy Cheeks -->
+                  <ellipse class="t-cheek" cx="84" cy="86" rx="9" ry="5.5" fill="#e57373"/>
+                  <ellipse class="t-cheek" cx="136" cy="86" rx="9" ry="5.5" fill="#e57373"/>
+
+                  <!-- Hair (professor fluffy sides + combed top) -->
+                  <path d="M66 68 C63 40 82 22 110 22 C138 22 157 40 154 68 C151 54 143 44 134 42 C125 48 95 48 86 42 C77 44 69 54 66 68 Z" fill="#525a65" stroke="#363c44" stroke-width="2"/>
+                  <!-- Silver side tufts -->
+                  <path d="M64 62 Q58 68 65 76" fill="#7c8694"/>
+                  <path d="M156 62 Q162 68 155 76" fill="#7c8694"/>
+
+                  <!-- Forehead Anger Vein (visible at anger >= 2) -->
+                  <g class="t-vein" stroke="#a61c1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M128 45 L133 49 L138 45"/>
+                    <path d="M128 55 L133 51 L138 55"/>
+                    <path d="M125 48 L129 50 L125 52"/>
+                    <path d="M141 48 L137 50 L141 52"/>
+                  </g>
+
+                  <!-- Sweat drop (visible at anger === 1 or 2) -->
+                  <path class="t-sweat" d="M142 50 C142 50 147 57 147 60 C147 63 144.8 65 142 65 C139.2 65 137 63 137 60 C137 57 142 50 142 50 Z" fill="#64b5f6" stroke="#1e88e5" stroke-width="1.2"/>
+
+                  <!-- EYES -->
+                  <g class="t-eyes">
+                    <ellipse cx="93" cy="72" rx="9" ry="9.5" fill="#fff" stroke="#363c44" stroke-width="1.6"/>
+                    <ellipse cx="127" cy="72" rx="9" ry="9.5" fill="#fff" stroke="#363c44" stroke-width="1.6"/>
+                    <circle class="t-pupil" cx="94" cy="72" r="4" fill="#1e242b"/>
+                    <circle class="t-pupil" cx="128" cy="72" r="4" fill="#1e242b"/>
+                    <circle cx="95.5" cy="70" r="1.4" fill="#fff"/>
+                    <circle cx="129.5" cy="70" r="1.4" fill="#fff"/>
+                  </g>
+
+                  <!-- GLASSES -->
+                  <g class="t-glasses" stroke="#222a33" stroke-width="2.6" fill="rgba(255,255,255,0.16)">
+                    <circle cx="93" cy="72" r="13.5"/>
+                    <circle cx="127" cy="72" r="13.5"/>
+                    <path d="M106.5 72 Q110 69 113.5 72" fill="none"/>
+                    <line x1="79.5" y1="71" x2="70" y2="70"/>
+                    <line x1="140.5" y1="71" x2="150" y2="70"/>
+                  </g>
+
+                  <!-- EYEBROWS (dynamically rotated via CSS per anger level) -->
+                  <path class="t-brow-left" d="M81 56 Q93 52 103 57" stroke="#3d444d" stroke-width="4.2" stroke-linecap="round"/>
+                  <path class="t-brow-right" d="M117 57 Q127 52 139 56" stroke="#3d444d" stroke-width="4.2" stroke-linecap="round"/>
+
+                  <!-- Nose -->
+                  <path d="M110 74 Q115 84 108 88" stroke="#b98463" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+
+                  <!-- Mustache -->
+                  <path class="t-mustache" d="M90 96 C96 89 106 90 110 94 C114 90 124 89 130 96 C123 99 114 98 110 96 C106 98 97 99 90 96 Z" fill="#525a65" stroke="#363c44" stroke-width="1.2"/>
+
+                  <!-- MOUTHS (swapped by anger state) -->
+                  <!-- Calm smile (anger 0) -->
+                  <path class="t-mouth mouth-calm" d="M99 101 Q110 110 121 101" stroke="#5b2c20" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                  <!-- Concerned / skeptical (anger 1) -->
+                  <path class="t-mouth mouth-concerned" d="M100 105 Q110 102 120 105" stroke="#5b2c20" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                  <!-- Annoyed frown / gritting teeth (anger 2) -->
+                  <g class="t-mouth mouth-annoyed">
+                    <rect x="98" y="99" width="24" height="9" rx="4" fill="#fff" stroke="#5b2c20" stroke-width="2.2"/>
+                    <line x1="104" y1="99" x2="104" y2="108" stroke="#5b2c20" stroke-width="1.5"/>
+                    <line x1="110" y1="99" x2="110" y2="108" stroke="#5b2c20" stroke-width="1.5"/>
+                    <line x1="116" y1="99" x2="116" y2="108" stroke="#5b2c20" stroke-width="1.5"/>
+                  </g>
+                  <!-- Furious shouting open mouth (anger 3 & 4) -->
+                  <g class="t-mouth mouth-furious">
+                    <path d="M95 100 C95 96 125 96 125 100 C126 113 119 116 110 116 C101 116 94 113 95 100 Z" fill="#6d1414" stroke="#3a0a0a" stroke-width="2"/>
+                    <path d="M99 100 H121 L120 104 H100 Z" fill="#fff"/>
+                    <ellipse cx="110" cy="112" rx="8" ry="3.5" fill="#e57373"/>
+                  </g>
+                </g>
+              </g>
+
+              <defs>
+                <linearGradient id="angerGrad" x1="110" y1="34" x2="110" y2="120" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#e53935" stop-opacity="0.72"/>
+                  <stop offset="100%" stop-color="#e53935" stop-opacity="0.18"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <!-- Teacher's Wooden Desk Foreground -->
+          <div class="teacher-desk" aria-hidden="true">
+            <div class="desk-top"></div>
+            <div class="desk-items">
+              <div class="desk-apple"></div>
+              <div class="desk-books">
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right / Lower: Interactive Exam Panel -->
+      <section class="exam-pane" aria-label="Ερωτήσεις εξέτασης">
+        <!-- Pre-exam Welcome Card (shown right after teacher walks in) -->
+        <div id="exam-intro-card" class="exam-card hidden">
+          <h2 class="exam-card-heading">Προφορική Εξέταση</h2>
+          <p class="exam-card-desc">
+            Ο καθηγητής ελέγχει αν πρόσεξες το βίντεο για τον <strong>Λοιμό των Αθηνών</strong>.
+            Απάντησε σωστά στις 15 ερωτήσεις πολλαπλής επιλογής. Πρόσεχε όμως: στα 4 λάθη καλεί τους γονείς σου και σε στέλνει πίσω στο βίντεο!
+          </p>
+          <button type="button" id="start-exam-btn" class="primary-btn">Ξεκίνα την Εξέταση</button>
+        </div>
+
+        <!-- Active Question Card -->
+        <div id="question-card" class="exam-card hidden">
+          <div class="question-progress-wrap">
+            <div class="question-progress-bar">
+              <div class="question-progress-fill" id="question-progress-fill"></div>
+            </div>
+            <span class="question-counter" id="question-counter">Ερώτηση 1 από 15</span>
+          </div>
+
+          <h2 class="question-text" id="question-text"></h2>
+
+          <div class="options-grid" id="options-grid" role="group" aria-label="Επιλογές απάντησης">
+            <!-- Dynamically populated buttons -->
+          </div>
+
+          <div class="feedback-bar hidden" id="feedback-bar">
+            <p class="feedback-text" id="feedback-text"></p>
+            <button type="button" id="next-question-btn" class="primary-btn">Επόμενη Ερώτηση</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- PARENTS PHONE CALL OVERLAY (4th Mistake) -->
+  <section id="phone-call-screen" class="screen overlay-screen" aria-hidden="true" aria-label="Τηλεφώνημα στους γονείς">
+    <div class="phone-call-card">
+      <div class="phone-call-header">
+        <div class="calling-pulse" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+        </div>
+        <div>
+          <h2 class="phone-title">Κλήση στους γονείς...</h2>
+          <p class="phone-sub">4 λάθη · Ο καθηγητής έχασε τελείως την υπομονή του</p>
+        </div>
+      </div>
+
+      <div class="call-transcript" id="call-transcript">
+        <!-- Lines appear sequentially -->
+      </div>
+
+      <div class="phone-call-actions">
+        <button type="button" id="go-to-video-btn" class="danger-btn hidden">Ξαναπαρακολούθησε το Βίντεο</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO RE-WATCH SCREEN -->
+  <section id="video-screen" class="screen" aria-hidden="true" aria-label="Παρακολούθηση βίντεο">
+    <div class="video-shell">
+      <header class="video-header">
+        <div>
+          <h2 class="video-title">Υποχρεωτική Επανάληψη: Ο Λοιμός των Αθηνών</h2>
+          <p class="video-subtitle">Δες προσεκτικά το βίντεο πριν ξαναδώσεις την εξέταση στον καθηγητή!</p>
+        </div>
+        <button type="button" id="retry-from-video-btn" class="primary-btn">Ξαναπροσπάθησε την Εξέταση</button>
+      </header>
+
+      <div class="video-player-frame">
+        <video id="lesson-video" controls preload="metadata">
+          <source src="../../../media/fafafafa.mp4" type="video/mp4">
+          Ο περιηγητής σου δεν υποστηρίζει αναπαραγωγή βίντεο HTML5.
+        </video>
+        <div id="video-error-msg" class="video-error hidden">
+          <p>Δεν ήταν δυνατή η φόρτωση του αρχείου <code>../../../media/fafafafa.mp4</code>. Βεβαιώσου ότι το βίντεο βρίσκεται στον φάκελο <strong>media</strong>.</p>
+        </div>
+      </div>
+
+      <div class="video-teacher-note">
+        <span class="note-avatar" aria-hidden="true">👨‍🏫</span>
+        <p id="video-teacher-caption">«Κάτσε εκεί και πρόσεχε κάθε λεπτομέρεια! Σε λίγο σε ξαναεξετάζω!»</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VICTORY / REPORT CARD SCREEN -->
+  <section id="result-screen" class="screen" aria-hidden="true" aria-label="Αποτέλεσμα εξέτασης">
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+    <div class="report-card">
+      <div class="report-school">Homo Educandus Αγωγή</div>
+      <h2 class="report-title" id="result-title">Εξέταση Ολοκληρώθηκε!</h2>
+      <p class="report-teacher-comment" id="result-comment"></p>
+
+      <div class="report-stats">
+        <div class="report-stat-item">
+          <span class="report-stat-label">Βαθμός</span>
+          <span class="report-stat-value" id="result-grade">20 / 20</span>
+        </div>
+        <div class="report-stat-item">
+          <span class="report-stat-label">Σωστές</span>
+          <span class="report-stat-value" id="result-correct">15 / 15</span>
+        </div>
+        <div class="report-stat-item">
+          <span class="report-stat-label">Λάθη</span>
+          <span class="report-stat-value" id="result-mistakes">0</span>
+        </div>
+      </div>
+
+      <div class="report-actions">
+        <button type="button" id="play-again-btn" class="primary-btn">Παίξε Ξανά</button>
+        <button type="button" id="watch-video-anyway-btn" class="secondary-btn">Δες το Βίντεο</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="game.js"></script>
+</body>
+</html>
